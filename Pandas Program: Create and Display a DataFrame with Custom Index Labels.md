@@ -1,33 +1,26 @@
 # Pandas Program: Create and Display a DataFrame with Custom Index Labels
 
-## 🎯 Aim
+## Aim
+To create and display a DataFrame using Pandas from a dictionary with custom index labels.
 
-To create and display a **DataFrame** using the **Pandas** library in Python from a given dictionary, and apply specific index labels to the rows.
+## Algorithm
+1. Import the Pandas library.
+2. Create a dictionary with name, score, attempts and qualify fields.
+3. Create a list of custom index labels.
+4. Build the DataFrame using pd.DataFrame() with the dictionary and labels.
+5. Display the DataFrame.
 
----
-
-## 🧠 Algorithm
-
-1. **Import Libraries**: Import the required libraries – `pandas` and `numpy`.
-2. **Create Dictionary**: Define a dictionary `exam_data` with keys: `'name'`, `'score'`, `'attempts'`, and `'qualify'`.
-3. **Index Labels**: Create a list of custom index labels called `labels`.
-4. **Create DataFrame**: Use `pd.DataFrame()` to create the DataFrame by passing the dictionary and index labels.
-5. **Display Output**: Display the DataFrame using `print()` or by simply calling the DataFrame variable.
-
----
-
-## 💻 Program
-```
+## Program
+```python
 import pandas as pd
-import numpy as np
 
 exam_data = {
-    'name': ['Anastasia', 'Dima', 'Katherine', 'James', 'Emily'],
-    'score': [12.5, 9, 16.5, np.nan, 9],
-    'attempts': [1, 3, 2, 3, 2],
-    'qualify': ['yes', 'no', 'yes', 'no', 'yes']
+    'name': ['Anu', 'Bala', 'Chitra'],
+    'score': [85, 72, 90],
+    'attempts': [1, 2, 1],
+    'qualify': ['yes', 'no', 'yes']
 }
-labels = ['a', 'b', 'c', 'd', 'e']
+labels = ['a', 'b', 'c']
 
 df = pd.DataFrame(exam_data, index=labels)
 print(df)
@@ -35,13 +28,11 @@ print(df)
 
 ## Output
 ```
-        name  score  attempts qualify
-a  Anastasia   12.5         1     yes
-b       Dima    9.0         3      no
-c  Katherine   16.5         2     yes
-d      James    NaN         3      no
-e      Emily    9.0         2     yes
+     name  score  attempts qualify
+a     Anu     85         1     yes
+b    Bala     72         2      no
+c  Chitra     90         1     yes
 ```
 
 ## Result
-Hence, a Pandas DataFrame is created from the dictionary `exam_data` with the custom index labels `['a', 'b', 'c', 'd', 'e']` and displayed.
+Thus, the program was written and executed successfully, and the required output was obtained.

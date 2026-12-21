@@ -1,55 +1,59 @@
-# 🧪 Pandas Program: Join Two DataFrames Along Rows
+# Pandas Program: Join Two DataFrames Along Rows
 
-## 🎯 AIM
+## Aim
+To write a Pandas program that joins two DataFrames along rows and stores the result in a new DataFrame.
 
-To write a Python program using Pandas to **join two DataFrames along rows** (row-wise concatenation) and assign all data to a new DataFrame.
+## Algorithm
+1. Import the Pandas library.
+2. Create the first DataFrame from a dictionary.
+3. Create the second DataFrame from another dictionary.
+4. Concatenate both DataFrames along rows using pd.concat() with axis=0.
+5. Print the joined DataFrame.
 
----
-
-## 🧠 ALGORITHM
-
-1. **Import Libraries**: Import the `pandas` library.
-2. **Create First DataFrame**: Use a dictionary to create `student_data1`.
-3. **Create Second DataFrame**: Use another dictionary to create `student_data2`.
-4. **Concatenate DataFrames**: Use `pd.concat()` with `axis=0` to concatenate both DataFrames row-wise.
-5. **Display Result**: Print the new combined DataFrame.
-
----
-
-## 💻 Program
-```
+## Program
+```python
 import pandas as pd
 
-student_data1 = pd.DataFrame({
-    'student_id': ['S1', 'S2', 'S3', 'S4', 'S5'],
-    'name': ['Danniella Fenton', 'Ryder Storey', 'Bryce Jensen', 'Ed Bernal', 'Kwame Morin'],
-    'marks': [200, 210, 190, 222, 199]
-})
+student_data1 = {
+    'student_id': ['S1', 'S2'],
+    'name': ['Arun', 'Divya'],
+    'marks': [80, 88]
+}
+student_data2 = {
+    'student_id': ['S3', 'S4'],
+    'name': ['Karthik', 'Meena'],
+    'marks': [75, 92]
+}
 
-student_data2 = pd.DataFrame({
-    'student_id': ['S6', 'S7', 'S8', 'S9', 'S10'],
-    'name': ['Scarlett Bateman', 'Jeanice Griffiths', 'Kai Vong', 'Sidney', 'Varun'],
-    'marks': [204, 211, 193, 220, 210]
-})
+df1 = pd.DataFrame(student_data1)
+df2 = pd.DataFrame(student_data2)
+joined = pd.concat([df1, df2], axis=0, ignore_index=True)
 
-new_data = pd.concat([student_data1, student_data2], axis=0, ignore_index=True)
-print(new_data)
+print("First DataFrame:")
+print(df1)
+print("Second DataFrame:")
+print(df2)
+print("Joined DataFrame:")
+print(joined)
 ```
 
 ## Output
 ```
-  student_id               name  marks
-0         S1   Danniella Fenton    200
-1         S2       Ryder Storey    210
-2         S3       Bryce Jensen    190
-3         S4          Ed Bernal    222
-4         S5        Kwame Morin    199
-5         S6   Scarlett Bateman    204
-6         S7  Jeanice Griffiths    211
-7         S8           Kai Vong    193
-8         S9             Sidney    220
-9        S10              Varun    210
+First DataFrame:
+  student_id   name  marks
+0         S1   Arun     80
+1         S2  Divya     88
+Second DataFrame:
+  student_id     name  marks
+0         S3  Karthik     75
+1         S4    Meena     92
+Joined DataFrame:
+  student_id     name  marks
+0         S1     Arun     80
+1         S2    Divya     88
+2         S3  Karthik     75
+3         S4    Meena     92
 ```
 
 ## Result
-Hence, `pd.concat()` with `axis=0` joins the two DataFrames along rows and assigns the combined data to the new DataFrame `new_data`.
+Thus, the program was written and executed successfully, and the required output was obtained.
